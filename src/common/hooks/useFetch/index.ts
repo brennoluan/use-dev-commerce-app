@@ -1,5 +1,6 @@
-import axios, { AxiosResponse } from "axios";
 import { useEffect, useState } from "react";
+import Http from "../../../common/lib/httpClient";
+import { IHttp } from "../../../common/lib/httpClient/http.interface";
 
 type fetchResult<T> = {
   data: T | null;
@@ -12,12 +13,14 @@ const useFetch = <T>(url: string): fetchResult<T> => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const http: IHttp = Http();
+
   useEffect(() => {
     setIsLoading(true);
-    axios
-      .get(url)
-      .then((response: AxiosResponse) => {
-        setData(response.data);
+    http
+      .get<T>(url)
+      .then((response) => {
+        setData(response);
         setIsLoading(false);
       })
       .catch((err) => {
