@@ -11,7 +11,7 @@ import CartItem from "../../components/CartItem";
 import CartEmptyMessage from "../../components/CartEmptyMessage";
 import CartSummary from "../../components/CartSummary";
 
-type CartPageProps = {
+export type CartPageProps = {
   cartItems: Product[];
   removeFromCart: (id: number) => void;
 };

@@ -1,6 +1,6 @@
 import { ShoppingBagIcon } from "../../common/icons/ShoppingBagIcon";
 import { Product } from "../../common/types/product";
-import Button from "../Button";
+import CartActions, { type CartActionsProps } from "../CartActions";
 import Divider from "../Divider";
 import Field from "../Field";
 import Typography from "../Typography";
@@ -10,14 +10,14 @@ type CartSummaryProps = {
   cartItems: Product[];
   total: number;
   freight: number;
-  handleRedirect: () => void;
-};
+} & CartActionsProps;
 
 const CartSummary = ({
   cartItems,
   total,
   freight,
   handleRedirect,
+  onPayment,
 }: CartSummaryProps) => {
   return (
     <div className={Styles.cartSummary}>
@@ -50,14 +50,7 @@ const CartSummary = ({
           R$ {total + freight}
         </Typography>
       </div>
-      <div className={Styles.cartActions}>
-        <Button onClick={handleRedirect} variant="secondary">
-          Continuar comprando
-        </Button>
-        <Button onClick={() => console.log("pagamento")}>
-          Ir para pagamento
-        </Button>
-      </div>
+      <CartActions handleRedirect={handleRedirect} onPayment={onPayment} />
     </div>
   );
 };
