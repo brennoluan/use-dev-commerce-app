@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Http from "../../../common/lib/httpClient";
-import { IHttp } from "../../../common/lib/httpClient/http.interface";
+import { IHttp } from "../../interfaces/http.interface";
 
 type fetchResult<T> = {
   data: T | null;

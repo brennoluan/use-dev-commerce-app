@@ -5,13 +5,18 @@ import Newsletter from "../../components/Newsletter";
 import ProductList from "../../components/ProductList";
 import Typography from "../../components/Typography";
 import { Category } from "../../common/types/category";
-import {
-  CATEGORIES_BASE_URL,
-  PRODUCTS_BASE_URL,
-} from "../../common/constants/endpoints";
-import { Product } from "../../common/types/product";
+import { CATEGORIES_BASE_URL } from "../../common/constants/endpoints";
 import StatusHandler from "../../common/utils/statusHandler";
 import useFetch from "../../common/hooks/useFetch";
+import Http from "../../common/lib/httpClient";
+import ProductService from "../../common/services/productServices";
+import useFetchProducts from "../../common/hooks/useFetchProducts";
+import { useFetchCategories } from "../../common/hooks/useFetchCategories";
+import CategoryService from "../../common/services/categoryServices";
+
+const httpService = Http();
+const productService = ProductService(httpService);
+const categoryService = CategoryService(httpService);
 
 function HomePage() {
   const handleSubscribe = (email: string) => {
@@ -20,17 +25,17 @@ function HomePage() {
 
   // Fetch de categorias
   const {
-    data: categoriesData,
+    categories,
     isLoading: isLoadingCategories,
     error: categoriesError,
-  } = useFetch<{ categories: Category[] }>(CATEGORIES_BASE_URL);
+  } = useFetchCategories(categoryService);
 
   // Fetch de produtos
   const {
-    data: productsData,
+    products,
     isLoading: isLoadingProducts,
     error: productsError,
-  } = useFetch<{ products: Product[] }>(PRODUCTS_BASE_URL);
+  } = useFetchProducts(productService);
 
   return (
     <>
@@ -48,17 +53,12 @@ function HomePage() {
       </HeroBanner>
       <main className="container">
         <StatusHandler isLoading={isLoadingCategories} error={categoriesError}>
-          {categoriesData && (
-            <Categories categories={categoriesData?.categories} />
-          )}
+          {categories && <Categories categories={categories} />}
         </StatusHandler>
 
         <StatusHandler isLoading={isLoadingProducts} error={productsError}>
-          {productsData && (
-            <ProductList
-              title="Promoções especiais"
-              products={productsData?.products}
-            />
+          {products && (
+            <ProductList title="Promoções especiais" products={products} />
           )}
         </StatusHandler>
       </main>
