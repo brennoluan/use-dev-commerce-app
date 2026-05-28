@@ -1,5 +1,4 @@
 import { ShoppingBagIcon } from "../../common/icons/ShoppingBagIcon";
-import { Product } from "../../common/types/product";
 import CartActions, { type CartActionsProps } from "../CartActions";
 import Divider from "../Divider";
 import Field from "../Field";
@@ -7,13 +6,13 @@ import Typography from "../Typography";
 import Styles from "./CartSummary.module.css";
 
 type CartSummaryProps = {
-  cartItems: Product[];
+  itemCount: number;
   total: number;
   freight: number;
 } & CartActionsProps;
 
 const CartSummary = ({
-  cartItems,
+  itemCount,
   total,
   freight,
   handleRedirect,
@@ -34,7 +33,7 @@ const CartSummary = ({
       </div>
       <div className={Styles.summaryResume}>
         <Typography variantStyle="body-small-bold">
-          {cartItems.length} Produtos
+          {itemCount} {itemCount > 1 ? "Produtos" : "Produto"}
         </Typography>
         <Typography variantStyle="body-small-bold">R$ {total}</Typography>
         <Typography variantStyle="body-small-bold">Frete:</Typography>
